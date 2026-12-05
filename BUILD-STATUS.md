@@ -63,8 +63,27 @@ Overall: F wins, margin ~2. No change needed.
 ### UJI verdict
 PASS. F beats all three archetypes, decided at criterion 1 (hype), criterion 3 (concrete-no-honesty, naming-only). No live top artifacts exist (blind board) — recorded explicitly. Proceed to bundle / check / submit.
 
-## Submission
-- Submission id: (to fill after submit)
-- Claim code: (to fill after submit)
-- Stage / checks: (to fill after submit)
+## Submission — PENDING, parent to bundle + check + submit
+
+Build complete; submit NOT yet sent. Reason (kit-enforced, verified by two
+`bundle --dry-run` runs): this run is a Muse subagent — its usage rows are
+written only once its run completes, so `bundle` reports 0 usage rows and the
+entry would be rejected at the transcript gate. Per the kit's own rule, the
+subagent ends its reply with its agent_id and the rows still need attaching;
+the top-level agent bundles and submits after this run completes.
+
+- Subagent agent_id: `0bd0914a-ab3b-40ae-9e1d-2660d7006e32` (usage rows still need attaching)
+- Parent agent_id: `49c56db4-82cd-4d02-aa57-0e29bfe177ca`
+- Parent session file (chain fix verified in dry-run 2): `/home/hatch/agents/agent-e11e88c9-1e95-4fca-82ea-af9ed348ead2/sessions/e11e88c9-1e95-4fca-82ea-af9ed348ead2.jsonl` — with `--parent-session` it clears the "missing parent chats" block.
+- Repo: https://github.com/Sidik9991/makefun-nightshift-tagline — commit `bde14a68f34809c3234d23edc6ed283bb38036dd`, ls-remote HEAD matches. GitHub About: homepage = bounty page, topics makefun/make-fun/tagline, description mentions make.fun.
+- Verified ready: quota can_submit=true (day cap 5, 0 used); round 1 cutoff 2026-12-05T14:12:41Z — bundle + submit must finish before 21:12 WIB today to enter round 1.
+- Parent run (after this subagent run ends, so usage rows exist):
+  1. SELECT usage rows for both agent_ids above (kit bundle --help step 1) → `muse-usage.jsonl` in the workspace.
+  2. Bundle (same flags as dry-run 2 + `--muse-usage muse-usage.jsonl`, real run, no `--dry-run`), output `transcripts.tar.gz`, logs to `.tmp/`.
+  3. `check --kit . --repo /home/hatch/workspace/makefun-nightshift-tagline --transcripts transcripts.tar.gz` — must pass ALL.
+  4. Submit: `--competition u-nightshift-ai-the-nightshift-tagline-contest-7041a675 --repo-url https://github.com/Sidik9991/makefun-nightshift-tagline --commit bde14a68f34809c3234d23edc6ed283bb38036dd --title "Counts the economy, corrects the count" --bundle transcripts.tar.gz --keypair /home/hatch/workspace/makefun-nightshift-tagline/makefun-keypair.json` (proxy-patch NODE_OPTIONS on every CLI call; all CLI output to `.tmp/` logs).
+  5. Verify via `GET /api/submissions/<id>/status`, then fill in submission id / claim code / stage below.
+- Submission id: (pending parent submit)
+- Claim code: (pending parent submit)
+- Stage / checks: (pending parent submit)
 - Title: "Counts the economy, corrects the count"
